@@ -5,55 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Тайный Санта</title>
     <style>
-        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; max-width: 760px; margin: 40px auto; padding: 0 20px; }
-        h1 { text-align: center; color: #1e3a8a; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; max-width: 780px; margin: 36px auto; padding: 0 16px; }
+        h1 { text-align: center; color: #1e3a8a; margin-bottom: 8px; }
         .hint { text-align: center; color: #64748b; font-size: 0.95rem; margin-bottom: 24px; }
         .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
         @media (max-width: 640px) { .groups { grid-template-columns: 1fr; } }
-        .card { background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .card { background: #fff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; }
         .card h2 { margin-top: 0; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
         .badge { font-size: 0.85rem; background: #dbeafe; color: #1e3a8a; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
-        textarea { width: 100%; height: 150px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 0.95rem; resize: vertical; line-height: 1.5; }
+        textarea { width: 100%; height: 240px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 0.95rem; resize: vertical; line-height: 1.5; }
         button.primary { width: 100%; padding: 14px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; font-size: 1.05rem; cursor: pointer; font-weight: 600; }
         button.primary:hover { background: #1d4ed8; }
-        .links-section { margin-top: 30px; }
+        .links-section { margin-top: 28px; }
+        .links-section h3 { color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 24px; }
         .link-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #e2e8f0; flex-wrap: wrap; }
         .actions { display: flex; gap: 8px; }
-        .btn-sm { border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+        .btn-sm { border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 500; text-decoration: none; display: inline-block; }
         .copy-btn { background: #0f172a; color: #fff; }
         .copy-btn.copied { background: #16a34a; }
         .wa-btn { background: #22c55e; color: #fff; }
-        .reveal-box { text-align: center; background: #fff; padding: 40px 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
-        .target-name { font-size: 2.2rem; font-weight: 800; color: #1e3a8a; margin: 16px 0 8px; }
+        .reveal-box { text-align: center; background: #fff; padding: 40px 24px; border-radius: 16px; border: 1px solid #e2e8f0; margin-top: 40px; }
+        .target-name { font-size: 2.3rem; font-weight: 800; color: #1e3a8a; margin: 16px 0 8px; }
         .wish-box { background: #f1f5f9; padding: 12px 16px; border-radius: 8px; display: inline-block; margin: 12px 0; color: #334155; }
         .hidden { display: none; }
     </style>
 </head>
 <body>
 
-    <!-- ЭКРАН 1: НАСТРОЙКА -->
+    <!-- ЭКРАН 1: СПИСКИ И ГОТОВЫЕ ССЫЛКИ -->
     <div id="setup-screen">
         <h1>Тайный Санта</h1>
-        <p class="hint">Вводите по одному человеку на строку. Можно добавить пожелание через тире:<br><code>Имя — пожелание к подарку</code></p>
+        <p class="hint">Списки уже заполнены и ссылки готовы к отправке. При необходимости имена можно отредактировать или добавить пожелание через тире (<code>Имя — пожелание</code>).</p>
         
         <div class="groups">
             <div class="card">
-                <h2>Дети <span class="badge">до 2 000 ₸</span></h2>
-                <textarea id="kids-input" placeholder="Алихан — набор фломастеров&#10;Амина — раскраска&#10;Дамир"></textarea>
+                <h2>Дети (13) <span class="badge">до 2 000 ₸</span></h2>
+                <textarea id="kids-input">Тимур
+Ернұр
+Гүлнұр
+Ерасыл
+Камо
+Саян
+Дауіржан
+Айшабибі
+Али
+Айша
+Ақнұр
+Әдемі
+Дара</textarea>
             </div>
             <div class="card">
-                <h2>Взрослые <span class="badge">до 10 000 ₸</span></h2>
-                <textarea id="adults-input" placeholder="Ернур — термокружка&#10;Айгерим — книга&#10;Марат"></textarea>
+                <h2>Взрослые (8) <span class="badge">до 10 000 ₸</span></h2>
+                <textarea id="adults-input">Қален
+Ұлжан
+Рахматулла
+Асем
+Айжан
+Айгерім
+Зәуре
+Рахымжан</textarea>
             </div>
         </div>
         
-        <button class="primary" onclick="generateSanta()">Сгенерировать тайные ссылки</button>
-        <div id="results" class="links-section hidden"></div>
+        <button class="primary" onclick="generateSanta()">Перемешать заново и обновить ссылки</button>
+        <div id="results" class="links-section"></div>
     </div>
 
-    <!-- ЭКРАН 2: ПРОСМОТР ПО ССЫЛКЕ -->
+    <!-- ЭКРАН 2: ПРОСМОТР ПО ПЕРСОНАЛЬНОЙ ССЫЛКЕ -->
     <div id="reveal-screen" class="reveal-box hidden">
-        <p id="reveal-group" style="color: #64748b; margin-top: 0;"></p>
+        <p id="reveal-group" style="color: #64748b; margin-top: 0; font-size: 1rem;"></p>
         <h2>Твой подопечный в игре:</h2>
         
         <div id="spoiler-cover">
@@ -63,15 +83,28 @@
         <div id="secret-content" class="hidden">
             <div id="reveal-name" class="target-name"></div>
             <div id="reveal-wish" class="wish-box hidden"></div>
-            <p id="reveal-budget" style="font-size: 1.1rem; font-weight: 600; margin-top: 16px;"></p>
+            <p id="reveal-budget" style="font-size: 1.15rem; font-weight: 600; margin-top: 16px; color: #0f172a;"></p>
         </div>
 
         <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 28px;">Сделай скриншот, чтобы не забыть, и закрой вкладку.</p>
     </div>
 
     <script>
-        const encodeData = (obj) => btoa(encodeURIComponent(JSON.stringify(obj)));
-        const decodeData = (str) => JSON.parse(decodeURIComponent(atob(str)));
+        // Безопасное UTF-8 кодирование/декодирование (корректно работает с Қ, Ұ, Ә, І и кириллицей)
+        function encodeData(obj) {
+            const bytes = new TextEncoder().encode(JSON.stringify(obj));
+            let binString = '';
+            bytes.forEach(b => binString += String.fromCharCode(b));
+            return btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeData(str) {
+            let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) base64 += '=';
+            const binString = atob(base64);
+            const bytes = Uint8Array.from(binString, c => c.charCodeAt(0));
+            return JSON.parse(new TextDecoder().decode(bytes));
+        }
 
         function parseParticipants(textareaId) {
             return document.getElementById(textareaId).value
@@ -100,7 +133,7 @@
                     receiver: arr[(i + 1) % arr.length]
                 });
             }
-            return pairs.sort((a, b) => a.giver.localeCompare(b.giver));
+            return pairs.sort((a, b) => a.giver.localeCompare(b.giver, 'kk'));
         }
 
         function generateSanta() {
@@ -120,13 +153,11 @@
             resultsDiv.innerHTML = '';
 
             if (kids.length >= 2) {
-                renderGroup(resultsDiv, 'Дети (до 2 000 ₸)', assignPairs(kids), 'Дети', 'до 2 000 ₸');
+                renderGroup(resultsDiv, `Дети (${kids.length} чел. — до 2 000 ₸)`, assignPairs(kids), 'Дети', 'до 2 000 ₸');
             }
             if (adults.length >= 2) {
-                renderGroup(resultsDiv, 'Взрослые (до 10 000 ₸)', assignPairs(adults), 'Взрослые', 'до 10 000 ₸');
+                renderGroup(resultsDiv, `Взрослые (${adults.length} чел. — до 10 000 ₸)`, assignPairs(adults), 'Взрослые', 'до 10 000 ₸');
             }
-
-            resultsDiv.classList.remove('hidden');
         }
 
         function renderGroup(container, title, pairs, groupName, budget) {
@@ -197,6 +228,9 @@
                 } catch (e) {
                     alert('Ошибка: ссылка повреждена.');
                 }
+            } else {
+                // Сразу генерируем ссылки при открытии главной страницы
+                generateSanta();
             }
         });
     </script>
